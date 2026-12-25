@@ -13,7 +13,7 @@ Play it at https://b0to1q.github.io/CMAS/quiz/ (needs GitHub Pages: Settings, Pa
 2. Everybody else opens the same link and types the code, or scans the QR code.
 3. The first person in is the boss and starts the game from their phone.
 
-Phones and the TV talk through free public MQTT relays (EMQX, HiveMQ, Mosquitto). Nothing is stored there, but it isn't private, so use nicknames. Libraries in the folder: MQTT.js and qrcode-generator, both MIT.
+Phones and the TV talk through free public MQTT relays (EMQX, HiveMQ, Mosquitto, shiftr.io, Eclipse). Nothing is stored there, but it isn't private, so use nicknames. Libraries in the folder: MQTT.js and qrcode-generator, both MIT.
 
 ## Santa's got gas
 
