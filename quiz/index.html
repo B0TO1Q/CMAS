@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jingle brains</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Titan+One&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#1d1238;--cream:#fff6e3;--gas:#b9f03a;--u:clamp(15px,min(1.55vw,2.75vh),40px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1c2166;color:var(--cream);font:600 var(--u)/1.35 Figtree,system-ui,sans-serif;overflow-x:clip}
+#cv{position:fixed;inset:0;width:100%;height:100%}
+#ui{position:relative;min-height:100%;display:flex;flex-direction:column;padding:max(16px,3.2vh) max(16px,3.5vw);gap:2vh}
+h1,h2,.f{font-family:"Titan One",Impact,"Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,.ol{-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill}
+h1{font-size:clamp(50px,min(9vw,17vh),210px);transform:rotate(-2deg)}
+h2{font-size:clamp(28px,min(4.4vw,8.4vh),105px)}
+p{margin:0}
+button,input,textarea{font:inherit;color:var(--ink)}
+button{min-height:46px;border:.18em solid var(--ink);border-radius:.8em;padding:.45em 1.1em;background:var(--cream);font-weight:800;cursor:pointer;box-shadow:0 .28em 0 var(--ink)}
+button:active{transform:translateY(.2em);box-shadow:none}
+button.go{background:var(--gas);font-size:1.35em}
+button.sm{font-size:max(14px,.85em);min-height:44px}
+:focus-visible{outline:.24em solid #fff;outline-offset:.14em}
+input,textarea{width:100%;min-height:52px;font-size:max(18px,1.1em);font-weight:800;background:#fff;border:.16em solid var(--ink);border-radius:.6em;padding:.4em .7em}
+.row{display:flex;flex-wrap:wrap;gap:.7em;align-items:center}
+.box{background:var(--cream);color:var(--ink);border:.2em solid var(--ink);border-radius:1.1em;padding:.8em 1.1em;box-shadow:0 .35em 0 var(--ink)}
+.say{font-weight:800;font-size:1.2em}
+.mid{margin-block:auto;display:grid;gap:1.1em;justify-items:start}
+.lob{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6em;align-items:center;width:min(100%,60vw)}
+#qr{width:min(24vw,40vh);background:#fff;border:.25em solid var(--ink);border-radius:1em;padding:.5em;line-height:0}#qr svg{width:100%;height:auto}
+.code{font-size:clamp(46px,min(8vw,15vh),180px);letter-spacing:.06em;color:var(--gas);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{background:var(--c);color:#fff;border:.16em solid var(--ink);border-radius:2em;padding:.2em .85em;font-weight:800;animation:in .25s}
+@keyframes in{from{transform:scale(.3)}}
+.top{display:flex;justify-content:space-between;gap:1em;align-items:center}
+.pill{background:var(--cream);color:var(--ink);border:.14em solid var(--ink);border-radius:.6em;padding:.12em .7em;font-weight:800;white-space:nowrap}
+.clk{font-size:2.6em;min-width:2em;text-align:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.4vw;margin-top:auto;width:100%}
+.opt{display:flex;align-items:center;gap:.7em;background:var(--c);color:#fff;border:.18em solid var(--ink);border-radius:.8em;padding:.6em .8em;font-size:1.35em;font-weight:800;line-height:1.15;box-shadow:0 .25em 0 var(--ink);text-align:left;overflow-wrap:anywhere}
+.opt svg{width:1.7em;height:1.7em;flex:none}.opt i{margin-left:auto;font-style:normal;background:var(--cream);color:var(--ink);border-radius:.5em;padding:0 .5em}
+.opt.no{opacity:.38}
+.many{grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr))}.many .opt{font-size:1.1em}
+.lb{display:grid;gap:.45em;width:min(100%,62vw)}
+.lb div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.4em;gap:.7em;align-items:center;font-weight:800;font-size:1.15em}
+.lb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 .1em 0 var(--ink)}
+.lb i{display:block;height:1.7em;background:var(--c);border:.16em solid var(--ink);border-radius:.5em}
+.lb u{text-decoration:none;text-align:right;color:var(--gas)}
+.narrow{max-width:62vw}
+.askq{flex-wrap:nowrap!important;margin-block:auto;max-width:78vw}
+/* phones */
+.ph{--u:18px;font-size:18px}
+.ph #ui{padding:16px;gap:14px;max-width:640px;margin:auto}
+.ph h2{font-size:clamp(28px,9vw,46px)}.ph h1{font-size:clamp(48px,16vw,90px)}
+.ph .opts{flex:1;margin:0;grid-auto-rows:minmax(84px,1fr);gap:12px}
+.ph .opts.many{grid-template-columns:1fr;grid-auto-rows:minmax(58px,auto);flex:none}
+.ph .opt{flex-direction:column;justify-content:center;text-align:center;font-size:19px;gap:8px;width:100%}.ph .many .opt{flex-direction:row}
+.ph .opt svg{width:38px;height:38px}
+.ph .mid{width:100%;justify-items:stretch;text-align:center}.ph .big{font-size:64px;color:var(--gas)}
+.ph #cv{opacity:.55}.ph .top{font-size:16px}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.ed input:first-child{grid-column:1/-1}
+@media(max-aspect-ratio:1/1){.lob,.lb,.narrow{width:100%;max-width:none}#qr{width:42vw}}
+@media(max-width:560px){.lob{grid-template-columns:1fr}#qr{width:60vw}body:not(.ph) .opts{grid-template-columns:1fr}.lb div{grid-template-columns:5.5em minmax(0,1fr) 3.6em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<canvas id="cv" aria-hidden="true"></canvas><main id="ui"></main>
+<script src="mqtt.min.js"></script><script src="qrcode.js"></script>
+<script>{
+// ---------- questions: [question, right answer, wrong, wrong, wrong, what Santa says after] ----------
+const Q=[
+['In Catalonia, kids whack a Christmas log with sticks until it does what?','Poops out presents','Sings a carol','Calls the cops','Turns into a real boy','They even feed it first. I respect the process.'],
+['Nativity scenes in Catalonia often hide a little figure who’s busy doing what?','Taking a dump','Stealing the gold','Napping on a camel','Picking his nose','He’s called the caganer. When you gotta go, you gotta go.'],
+['Which of these is NOT one of Iceland’s Yule Lads?','Butt-Scratcher','Spoon-Licker','Door-Slammer','Sausage-Swiper','The other three are real. Butt-Scratcher is my cousin.'],
+['In Iceland, the giant Yule Cat eats people who didn’t get what for Christmas?','New clothes','A flu shot','A hug','Cat food','So say thank you for the socks.'],
+['How does mistletoe spread from tree to tree?','Bird poop','Kissing','Magic elves','The wind','You’ve been smooching under a bird toilet.'],
+['Add up every gift in “The Twelve Days of Christmas.” How many?','364','78','144','12','And about half of them poop.'],
+['What Christmas song did astronauts play in space in 1965?','Jingle Bells','Silent Night','Blue Christmas','Frosty the Snowman','Harmonica and sleigh bells. In space, no one can hear you fart.'],
+['What color do reindeer eyes turn in winter?','Blue','Red','Green','Plaid','Gold in summer, blue in winter. Mine are red. It’s the nog.'],
+['In “Home Alone,” what does Kevin leave under the window for Marv’s bare feet?','Glass ornaments','Legos','Hot soup','An angry cat','Eight years old and already a war criminal.'],
+['In “Elf,” what does Buddy pour on his spaghetti?','Maple syrup','Eggnog','Gravy','Glitter','My toilet still has flashbacks.'],
+['In “A Christmas Story,” what gets stuck to the flagpole?','A tongue','A mitten','A hat','A butt cheek','It’s always the tongue. Almost always.'],
+['In “Christmas Vacation,” what does Cousin Eddie empty into the street?','His RV toilet','A keg','His fish tank','The eggnog','Merry Christmas! It was full.'],
+['Which fast food is a Christmas tradition in Japan?','Fried chicken','Tacos','Pizza','Hot dogs','People order it weeks ahead. Colonel looks a little like me.'],
+['A Swedish town builds a giant straw goat every year. What keeps happening to it?','People burn it down','Kids ride it','Real goats fall in love with it','It gets elected mayor','Year after year. They just keep building the goat.'],
+['How many sizes did the Grinch’s heart grow?','Three','Two','Ten','One and a half','My pants went up three sizes. Nobody made a movie.'],
+['How did the world first meet Rudolph in 1939?','A free department store book','A radio song','A cartoon','A wanted poster','He was a coupon with legs.'],
+['In Oaxaca, Mexico, what do people carve for a contest right before Christmas?','Radishes','Butter','Soap','Turkeys','Beautiful art. Terrible gas.'],
+['Who is Krampus?','A goat demon who punishes bad kids','Santa’s dentist','A German snowplow','The tenth reindeer','We share an office. He microwaves fish.'],
+['What word is never sung in “Jingle Bells”?','Christmas','Snow','Sleigh','Horse','Go ahead, sing it in your head. I’ll wait.'],
+['Most male reindeer drop their antlers before Christmas. So my team is probably what?','Ladies','Moose','Wearing fakes','Bald and angry','Of course they are. We never get lost.'],
+['What did Massachusetts do about Christmas in 1659?','Banned it','Moved it to July','Taxed it','Invented it','Five shilling fine. New England has always been fun.'],
+['In 1826, cadets at West Point rioted over what?','Eggnog','Fruitcake','Itchy socks','A snowball fight','The Eggnog Riot. Real thing. I was blamed.'],
+['In Caracas, Venezuela, how do people famously get to church at Christmas?','Roller skates','Donkeys','Canoes','Pogo sticks','Holy rollers.'],
+['In Ukraine, what’s lucky to find on your Christmas tree?','A spider web','A sock','A squirrel','A bill','Your house must be SO lucky.'],
+['What does John McClane spend most of “Die Hard” without?','Shoes','Pants','A phone number','Bullets','Yes, it’s a Christmas movie. Fight me.'],
+['Counting Jacob Marley, how many ghosts visit Scrooge?','Four','Three','One','Twelve','Three plus the plus-one.'],
+['What do many families in Finland do together on Christmas Eve?','Sit in a sauna','Wrestle','Go bowling','Shave a reindeer','Nothing says family like sweating naked with Grandpa.'],
+['What is Santa’s official postal code in Canada?','H0H 0H0','S4N T4A','C00 K1E','B1G B3L','Canada gets it.']];
+const M=[['fart and blame the dog'],['clog the toilet today'],['eat Santa’s cookies and lie about it'],['fall asleep first with their mouth open'],['laugh until they pee a little'],['wear the same underwear until New Year’s'],['get their butt stuck in a chimney'],['eat something off the floor'],['cry at a Christmas commercial'],['re-gift something from someone in this room'],['set off the smoke alarm cooking'],['get kicked out of Santa’s workshop'],['forget where they hid a present'],['lose a fight to a turkey'],['get their ass kicked by a snowman',1],['drop an F-bomb building a kid’s toy',1],['be on the naughty list and proud as hell',1]];
+const XP=[['The worst thing to find in your stocking'],['What Santa yells when he steps in dog poop'],['A rejected name for a reindeer'],['The real reason Rudolph’s nose is red'],['The worst thing to hear from the bathroom on Christmas'],['A terrible name for a Christmas movie'],['What the elves do when Santa isn’t looking'],['What’s really in the fruitcake'],['Santa’s worst excuse for being late'],['A Christmas carol nobody asked for'],['What Mrs. Claus yells at 2 a.m.'],['The worst thing to say while opening a gift'],['The secret ingredient in the gravy'],['What the snowman is thinking right now'],['The crappiest toy ever invented',1],['What Santa calls you behind your back',1]];
+const YES=['Look at the big brain on you.','Correct! Even a blind reindeer finds a cookie.','Smarty pants. Stinky pants, but smart.','Yes! Somebody’s been reading on the toilet.'],NO=['Wrong. So wrong my beard hurts.','Nope. Coal.','Oof. Did the dog answer that?','Wrong, but you said it with confidence.','That answer smelled funny too.'],SLOW=['Too slow! Were you wiping?','Hello? Anybody in there?'],LOCK=['Locked in. No take-backs.','Bold choice. We’ll see.','Interesting. Dumb, but interesting.','Now stare at the others to make them nervous.'];
+// ---------- helpers ----------
+const COL=['#d42a45','#0b8296','#b85a00','#7a3fc4','#1f7a4c','#2b63d6','#b3246f','#6b6a12'], $=i=>document.getElementById(i), ui=$('ui'), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pick=a=>a[Math.random()*a.length|0], shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const IC=['<path d="M12 2l7 9h-3l5 7h-7v4h-4v-4H3l5-7H5z"/>','<path d="M12 2a2 2 0 012 2c4 1 5 4 5 8 0 3 1 4 2 6H3c1-2 2-3 2-6 0-4 1-7 5-8a2 2 0 012-2zM9 19h6a3 3 0 01-6 0z"/>','<path d="M12 1.500l3 7 7.500.7-5.700 5 1.700 7.300L12 17.600 5.500 21.500l1.700-7.300-5.700-5L9 8.500z"/>','<path d="M2 8h9v4H2zM13 8h9v4h-9zM3.500 13.500H11V22H3.500zM13 13.500h7.500V22H13zM12 7C8 7 5 6 6 3s5-1 6 3c1-4 5-6 6-3s-2 4-6 4z"/>'].map(p=>`<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">${p}</svg>`);
+let S={scr:'pick'}, lock=0; // S.scr/mute are read by the shared sound and drawing code below
+let ac=null,out=null,nb=null;
+const au=()=>{if(S.mute)return null;try{if(!ac){ac=new AudioContext();out=ac.createDynamicsCompressor();out.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state!='running')ac.resume();return ac}catch{return null}};
+const note=(f,t=0,d=.15,type='triangle',v=.12)=>{const a=au();if(!a)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(out);o.start(n);o.stop(n+d)};
+const fart=(f=70+Math.random()*50,d=.25+Math.random()*.3,t=0,v=.5,hold=0)=>{const a=au();if(!a)return;const n=a.currentTime+t,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),am=a.createGain(),q=a.createBiquadFilter(),g=a.createGain();
+o.type='sawtooth';o.frequency.setValueAtTime(f*(hold?1:1.25),n);o.frequency.linearRampToValueAtTime(f*(hold?1:.7),n+d);l.type='square';l.frequency.setValueAtTime(hold?26:34+Math.random()*14,n);l.frequency.linearRampToValueAtTime(hold?26:15,n+d);lg.gain.value=.5;am.gain.value=.55;l.connect(lg).connect(am.gain);
+q.type='lowpass';q.frequency.setValueAtTime(f*9,n);q.frequency.linearRampToValueAtTime(f*5,n+d);q.Q.value=6;g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(v,n+.02);g.gain.setValueAtTime(v,n+d*.7);g.gain.linearRampToValueAtTime(.001,n+d);
+o.connect(am).connect(q).connect(g).connect(out);o.start(n);l.start(n);o.stop(n+d);l.stop(n+d)};
+const splat=(v=.5,f=700)=>{const a=au();if(!a)return;const s=a.createBufferSource(),q=a.createBiquadFilter(),g=a.createGain(),n=a.currentTime;s.buffer=nb;q.type='lowpass';q.frequency.setValueAtTime(f*2,n);q.frequency.exponentialRampToValueAtTime(90,n+.25);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+.28);s.connect(q).connect(g).connect(out);s.start(n);s.stop(n+.3)};
+const burp=()=>{fart(95,.9,0,.6);fart(142,.7,.05,.25)}, ding=()=>[784,1047,1319].forEach((f,i)=>note(f,i*.07,.25)), sad=()=>[330,311,294,277].forEach((f,i)=>note(f,i*.2,.28,'sawtooth',.07));
+// Jingle Bells (James Pierpont, 1857)
+const JB='E1E1E2E1E1E2E1G1C1.5D.5E4F1F1F1.5F.5F1E1E1.5E.5E1D1D1E1D2G2E1E1E2E1E1E2E1G1C1.5D.5E4F1F1F1.5F.5F1E1E1.5E.5G1G1F1D1C4'.match(/[A-G][\d.]+/g).map(x=>[{C:262,D:294,E:330,F:349,G:392}[x[0]],+x.slice(1)]);
+let mi=0,mt=null;const song=()=>{clearTimeout(mt);const [f,l]=JB[mi%JB.length],b=S.scr=='ask'||S.scr=='vote'?.2:.27;if(S.scr=='ask'||S.scr=='vote'||S.scr=='write'){note(f*2,0,l*b*.9,'square',.018);note(f/2,0,.1,'triangle',.05)}else if(['lob','board','end'].includes(S.scr)&&!speaking())fart(f/2,l*b*.92,0,.13,1);mi++;mt=setTimeout(song,l*b*1000)};
+const speak=t=>{try{speechSynthesis.cancel();if(S.mute||!t)return;const u=new SpeechSynthesisUtterance(t.replace(/[“”]/g,''));u.pitch=.4;u.rate=1.02;const v=speechSynthesis.getVoices().filter(v=>/^en/.test(v.lang));u.voice=v.find(v=>/male|daniel|david|fred|guy|james/i.test(v.name)&&!/female/i.test(v.name))||v[0]||null;speechSynthesis.speak(u)}catch{}};
+
+const cv=$('cv'),c=cv.getContext('2d'),O='#1d1238';let W=1600,X=0,sc=1,bg=null,T=0,parts=[],pops=[],shake=0;
+const cache={}, P2=d=>cache[d]??=new Path2D(d);
+const P=(f,d,w=8)=>{const p=P2(d);if(f){c.fillStyle=f;c.fill(p)}if(w){c.lineWidth=w;c.strokeStyle=O;c.stroke(p)}};
+const E=(x,y,a,b,f,w=8,r=0)=>{c.beginPath();c.ellipse(x,y,Math.max(a,.1),Math.max(b,.1),r,0,7);c.fillStyle=f;c.fill();if(w){c.lineWidth=w;c.strokeStyle=O;c.stroke()}};
+const B=(x,y,w,h,f,l=8)=>{c.fillStyle=f;c.fillRect(x,y,w,h);if(l){c.lineWidth=l;c.strokeStyle=O;c.strokeRect(x,y,w,h)}};
+const at=(x,y,s,r,f)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);f();c.restore()};
+const txt=(s,x,y,z,f='#fff6e3')=>{c.font=`${z}px "Titan One",Impact,sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=z*.22;c.strokeStyle=O;c.strokeText(s,x,y);c.fillStyle=f;c.fillText(s,x,y)};
+const pine=(x,y,s,a,b)=>at(x,y,s,0,()=>{P(a,'M0-260C-20-200-45-175-70-160L-45-160C-60-110-85-85-110-75L-75-75C-90-35-110-15-135 0H135C110-15 90-35 75-75H110C85-85 60-110 45-160H70C45-175 20-200 0-260z',0);P(b,'M0-260C20-200 45-175 70-160H20C10-190 0-220 0-260zM75-75H110C85-85 60-110 45-160H20C30-120 50-95 75-75zM135 0C110-15 90-35 75-75H20C30-40 60-10 135 0z',0)});
+const size=()=>{if(S.scr=='phone')setTimeout(()=>paint());const w=innerWidth,h=innerHeight,a=w/h;W=a>=1?900*a:900;const H=a>=1?900:900/a;X=H-900;const q=Math.min(devicePixelRatio||1,1.5,1920/w);cv.width=w*q;cv.height=h*q;sc=cv.width/W;
+bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const k=c0=>c0;const g=bg.getContext('2d');g.scale(sc,sc);g.translate(0,X);const s=g.createLinearGradient(0,-X,0,760);s.addColorStop(0,'#1a1e63');s.addColorStop(.6,'#5a2f86');s.addColorStop(1,'#ff6f61');g.fillStyle=s;g.fillRect(0,-X,W,H);
+g.fillStyle='#fff';for(let i=0;i<90;i++){g.globalAlpha=.4+i%5*.12;g.beginPath();g.arc(i*397.3%W,-X+i*211%(430+X),1.5+i%3,0,7);g.fill()}g.globalAlpha=1;
+g.fillStyle='#ffe9a8';g.beginPath();g.arc(W*.5,150-X*.8,70,0,7);g.fill();g.fillStyle='#f3cf78';for(const [x,y,r]of[[-22,-14,14],[24,18,18],[6,-34,8]]){g.beginPath();g.arc(W*.5+x,150-X*.8+y,r,0,7);g.fill()}
+const hill=(y,f,a,o)=>{g.fillStyle=f;g.beginPath();g.moveTo(0,900);for(let x=0;x<=W+20;x+=20)g.lineTo(x,y+Math.sin(x/260+o)*a+Math.sin(x/97+o)*a*.25);g.lineTo(W+20,900);g.fill()};
+hill(640,'#7d3f8f',46,1);hill(720,'#a9b4ea',34,3);hill(815,'#f1f5ff',14,5)};
+const puff=(x,y,n,o={})=>{for(let i=0;i<n;i++)parts.push({x,y,vx:(o.vx??-260)+(Math.random()-.5)*(o.sp??160),vy:(o.vy??60)+(Math.random()-.5)*(o.sp??160),r:(o.r??16)+Math.random()*16,l:1,d:o.d??1.6,f:o.f??pick(['#b9f03a','#93cf22','#d6ff72']),g:o.g??0,z:o.z??30})};
+const pop=(s,x,y,f,z=64)=>pops.push({s,x,y,f,z,l:1});
+// host: big front-facing Santa. b = belly size, m = mouth 0..1, e = eye mood
+const host=(x,y,s,m=0,b=1,e=0)=>at(x,y,s,Math.sin(T*1.6)*.015,()=>{
+E(0,285,230,24,'#1d123855',0);E(-85,262,68,30,'#33264f');E(85,262,68,30,'#33264f');P('#b81428','M-130 170H130L120 250H25L0 215-25 250H-120z');
+P('#e8283c','M-120 0Q-245 40-262 140L-200 165Q-180 100-105 75z');E(-232,168,42,38,'#0f8a5f');
+c.save();c.translate(0,110);c.scale(b,(1+b)/2);E(0,0,185,168,'#e8283c');P('#b81428','M120-128A185 168 0 0 1 60 159Q150 60 120-128z',0);P('#fff6e3','M-22-166H22L26 166H-26z',7);P('#33264f','M-184 18Q0 74 184 18L178 62Q0 120-178 62z');P('#ffc93d','M-42 32H42V112H-42z');P('#33264f','M-20 52H20V92H-20z',6);c.restore();
+P('#e8283c','M115-5Q205-20 205-95L268-92Q275 30 130 85z');at(238,-122,1,Math.sin(T*3)*.12,()=>{E(22,-34,46,46,'#d99a4e');for(const [a,d]of[[8,-50],[36,-44],[26,-18],[2,-24]])E(a,d,7,7,'#5a2f1b',0);E(0,0,40,38,'#0f8a5f')});
+P('#fff6e3','M-122-120Q-160 0-88 32Q-60 82 0 88Q60 82 88 32Q160 0 122-120z');E(0,-128,106,88,'#ffc7a3');E(-66,-104,20,14,'#ff8f7d',0);E(66,-104,20,14,'#ff8f7d',0);
+E(0,-46,30,6+m*26,'#7a1030');if(m>.4)E(0,-34+m*4,18,9*m,'#ff7d8a',0);
+P('#fff6e3','M0-96Q-52-124-104-74Q-52-52 0-74Q52-52 104-74Q52-124 0-96z');E(0,-112,26,21,'#ff7a66');
+for(const i of[-1,1]){E(i*38,-154,21,e==2?26:23,'#fff',6);E(i*38+Math.sin(T*.7)*7,-152,9,10,O,0);if(e==1){c.beginPath();c.ellipse(i*38,-156,23,24,0,Math.PI,0);c.fillStyle='#ffc7a3';c.fill();c.lineWidth=6;c.stroke()}}
+P('#fff6e3',e==2?'M-66-196Q-40-214-14-194L-16-184Q-40-198-62-184zM66-196Q40-214 14-194L16-184Q40-198 62-184z':'M-68-186Q-40-200-12-176L-16-166Q-40-184-64-174zM68-186Q40-200 12-176L16-166Q40-184 64-174z',5);
+P('#e8283c','M-112-200Q-70-350 50-338Q180-325 196-196L150-190Q140-250 100-262Q112-230 110-200z');P('#fff6e3','M-122-220Q0-262 122-220Q142-200 122-178Q0-216-122-178Q-142-200-122-220z');E(176,-178,34,34,'#fff6e3')});
+const speaking=()=>{try{return speechSynthesis.speaking}catch{return false}};
+let prev=0,mouth=0,toot=4,talkT=0,sx=0,sy=0,ss=0;
+const spot=()=>X>0?[W*.74,300*.6-X+70,.55]:({lob:[W*.82,500,1],pick:[W*.78,500,1.1],end:[W*.82,500,1],board:[W*.84,520,.95],read:[W*.83,560,.9],show:[W*.86,330,.62]})[S.scr]||[W*.9,200,.42];
+const frame=t=>{requestAnimationFrame(frame);t/=1000;const d=Math.min(.05,t-prev);prev=t;T+=d;for(const p of parts){p.x+=p.vx*d;p.y+=p.vy*d;p.r+=p.z*d;p.l-=d*p.d}parts=parts.filter(p=>p.l>0);
+mouth=speaking()||T<talkT?Math.abs(Math.sin(T*13))*.8+.1:Math.max(0,mouth-d*4);const [x,y,s]=spot(),k=ss?Math.min(1,d*7):1;sx+=(x-sx)*k;sy+=(y-sy)*k;ss+=(s-ss)*k;toot-=d;if(toot<0){toot=5+Math.random()*5;puff(sx-150*ss,sy+190*ss,9,{vx:-170,vy:-20,sp:130,r:20*ss,d:.8})}paint()};
+const paint=()=>{c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0);if(S.scr=='phone')return;c.setTransform(sc,0,0,sc,0,X*sc);c.lineJoin=c.lineCap='round';for(const p of parts){c.globalAlpha=Math.min(1,p.l*1.6);c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fillStyle=p.f;c.fill()}c.globalAlpha=1;host(sx,sy,ss,mouth,1.04,S.scr=='show'||S.scr=='end'?2:1)};
+
+// ---------- phones and TV talk through free public MQTT relays; every message is absolute state, so repeats and drops are harmless ----------
+const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname), HUBS=local?['ws://localhost:9001']:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+let hubs=[];const live=()=>hubs.some(h=>h.connected);
+const link=(sub,fn)=>{hubs.forEach(h=>h.end(true));hubs=HUBS.map(u=>{const h=mqtt.connect(u,{clientId:'jb'+Math.random().toString(36).slice(2,12),reconnectPeriod:2500,connectTimeout:9000,keepalive:20,queueQoSZero:false});h.on('connect',()=>h.subscribe(sub));h.on('error',()=>{});h.on('message',(t,m)=>{if(m.length>20000)return;let d;try{d=JSON.parse(m)}catch{return}if(d&&typeof d=='object')fn(d)});return h})};
+const send=(t,d)=>{const m=JSON.stringify(d);hubs.forEach(h=>h.connected&&h.publish(t,m))};
+const tp=(c,w)=>`cmas-jingle-brains/v1/${c}/${w}`, btn=(a,t,k='')=>`<button data-a="${a}" class="${k}">${t}</button>`;
+let A={};
+ui.addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(x){const [a,...r]=x.dataset.a.split(':');A[a]?.(...r)}});
+// ---------- TV ----------
+const TV=()=>{
+const T0={read:4,ask:20,write:60,vote:25,show:9,board:7};let seen={},vn=0,shown='';
+S={scr:'lob',code:Array.from({length:4},()=>pick([...'BCDFGHJKLMNPQRSTVWXZ'])).join(''),hs:Math.random().toString(36).slice(2,9),pl:[],qs:[],qi:-1,ans:{},at:{},end:0,len:12,nice:0,mute:0,opts:[],own:[],say:''};
+const old=load('jb-tv',null);if(old?.code&&Date.now()-old.ts<3*36e5)S={...S,...old};
+const q=()=>S.qs[S.qi], key=()=>S.qi+':'+S.scr, here=()=>S.pl.filter(p=>Date.now()-(seen[p.id]||0)<20000), boss=()=>(here()[0]||{}).id, rank=()=>[...S.pl].sort((a,b)=>b.s-a.s), fin=()=>S.qi==S.qs.length-1;
+const pub=()=>send(tp(S.code,'tv'),{hs:S.hs,v:++vn+Date.now(),scr:S.scr,k:key(),b:boss(),q:q()?.q,t:q()?.t,o:['ask','vote','show'].includes(S.scr)?S.opts.map(o=>({x:o.x,by:o.by,ok:S.scr=='show'?o.ok:0})):0,a:Object.keys(S.ans),p:rank().map(p=>({i:p.id,n:p.n,c:p.c,s:p.s,g:p.g,w:p.w,k:p.k}))});
+const save=()=>keep('jb-tv',{...S,ts:Date.now()});
+const deck=(k,n,a)=>{const all=load('jb-deck',{}),ok=i=>i<a.length&&!(S.nice&&a[i].at(-1)===1);let d=(all[k]||[]).filter(ok);const out=[];while(out.length<n){if(!d.length)d=shuf([...a.keys()].filter(ok).filter(i=>!out.includes(i)));if(!d.length)break;out.push(d.pop())}all[k]=d;keep('jb-deck',all);return out.map(i=>a[i])};
+const build=()=>{const own=shuf([...load('jb-own',[])]),mix=S.pl.length<3?'ttttttttttttttt':'ttmtwttmtwttmtt',ts=[...mix.slice(0,S.len)],n=c=>ts.filter(t=>t==c).length,tr=shuf([...own.slice(0,n('t')),...deck('t',Math.max(0,n('t')-own.length),Q)]),ms=deck('m',n('m'),M),xs=deck('x',n('w'),XP);
+S.qs=ts.map(t=>{if(t=='t'){const r=tr.pop();return{t,q:r[0],r}}if(t=='m')return{t,q:`Who is most likely to ${ms.pop()[0]}?`};return{t,q:xs.pop()[0]}})};
+const to=(scr,extra={})=>{Object.assign(S,extra,{scr,ans:{},at:{},end:T0[scr]?Date.now()+T0[scr]*1000:0,hold:0});shown='';save();view();pub()};
+const next=()=>{if(S.qi>=S.qs.length-1)return over();S.qi++;S.pl.forEach(p=>{p.g=0;p.w=0});parts=[];const d=q();S.opts=d.t=='t'?shuf([1,2,3,4].map(i=>({x:d.r[i],ok:i==1?1:0}))):d.t=='m'?shuf(S.pl.map(p=>({x:p.n,by:'',id:p.id}))):[];to('read');talk((fin()?'Last one, double points. ':'')+(d.t=='w'?'Make it funny. ':'')+d.q)};
+const talk=t=>{talkT=T+Math.min(6,t.length*.06);speak(t)};
+const over=()=>{const r=rank();[0,.4,.8,1.2].forEach(t=>fart(60+t*50,.4,t));to('end',{say:r.length>1?`${r[0].n} wins Christmas! ${r.at(-1).n}, you’re on dish duty. Merry Christmas, ya filthy animals!`.replace('ya filthy animals','you beautiful weirdos'):'You won. You were alone. Merry Christmas!'});talk(S.say)};
+const score=()=>{const d=q(),x=fin()?2:1;let say='';const n=S.opts.map((_,i)=>Object.values(S.ans).filter(a=>a==i).length);S.opts.forEach((o,i)=>o.n=n[i]);
+if(d.t=='t'){let any=0;S.pl.forEach(p=>{const a=S.ans[p.id];if(a==null){p.k=0;p.w=2;return}if(S.opts[a]?.ok){any=1;p.k=(p.k||0)+1;p.g=Math.round((500+500*S.at[p.id]+(p.k>2?100:0))*x);p.w=1}else{p.k=0;p.w=3}});say=(any?'':'Nobody got it? NOBODY? ')+(d.r[5]||pick(['I never would’ve guessed.','Family secrets. I love it.']))}
+else{const top=Math.max(...n,0);S.opts.forEach((o,i)=>o.ok=top>0&&n[i]==top?1:0);if(d.t=='m'){S.pl.forEach(p=>{const a=S.ans[p.id];if(a!=null&&S.opts[a]?.ok){p.g=500*x;p.w=1}else p.w=a==null?2:3});const w=S.opts.filter(o=>o.ok).map(o=>o.x);say=w.length?`${w.join(' and ')}! The people have spoken. ${pick(['Shame!','No appeals.','We all knew.','Somebody open a window.'])}`:'Nobody voted. Cowards.'}
+else{S.opts.forEach((o,i)=>{const p=S.pl.find(p=>p.id==o.by);if(p){p.g=n[i]*300*x;p.w=n[i]?1:3;o.who=p.n}});say=top?`${S.opts.filter(o=>o.ok).map(o=>o.who).join(' and ')} should be ashamed. And proud.`:S.opts.length?'No votes? Tough room.':'Nobody wrote anything. You’re the joke.'}}
+S.pl.forEach(p=>p.s+=p.g||0);d.t=='t'&&!S.pl.some(p=>p.g)?sad():ding();fart(70+Math.random()*60,.5,.3);to('show',{say});if(d.t=='w')S.end+=6000;talk(say)};
+const step1=()=>{const d=q();if(S.scr=='read')return to(d.t=='w'?'write':d.t=='m'?'vote':'ask');if(S.scr=='write'){S.opts=shuf(Object.entries(S.ans).map(([by,x])=>({x,by})));if(S.opts.length<2){S.opts.forEach(o=>{const p=S.pl.find(p=>p.id==o.by);if(p){p.g=300;p.s+=300;p.w=1}o.ok=1;o.n=0;o.who=p?.n});return to('show',{say:S.opts.length?'Only one of you tried. Free points!':'Nobody wrote anything. You’re the joke.'})}to('vote');talk('Pick the funniest.');return}
+if(S.scr=='ask'||S.scr=='vote')return score();if(S.scr=='show')return fin()?over():to('board');if(S.scr=='board')next()};
+A={begin(){if(!S.pl.length)return;build();S.qi=-1;S.pl.forEach(p=>{p.s=p.g=p.k=0});try{ac?.resume()}catch{}next()},step:step1,again(){S.qi=-1;to('lob')},len(v){S.len=+v;save();view(1)},nice(){S.nice^=1;save();view(1)},mute(){S.mute^=1;try{speechSynthesis.cancel()}catch{}save();view(1)},hold(){if(S.hold){S.end=Date.now()+S.hold;S.hold=0}else S.hold=Math.max(1000,S.end-Date.now());view(1)},full(){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{})}catch{}},kick(i){S.pl=S.pl.filter(p=>p.id!=i);save();view(1);pub()},
+edit(){S.scr='edit';view()},done(){S.scr='lob';view()},add(){const v=[...document.querySelectorAll('.ed input')].map(i=>i.value.trim());if(v.slice(0,3).some(x=>!x)){$('er').textContent='You need a question, the right answer and at least one wrong one.';return}const o=load('jb-own',[]);o.push([v[0],v[1],v[2],v[3]||'The dog did it',v[4]||'All of it was Grandma']);keep('jb-own',o);view()},del(i){const o=load('jb-own',[]);o.splice(i,1);keep('jb-own',o);view()},newroom(){try{localStorage.removeItem('jb-tv')}catch{}location.hash='';location.reload()}};
+const url=()=>location.href.split(/[?#]/)[0]+'#'+S.code;
+const chips=()=>S.pl.length?S.pl.map(p=>`<span class="chip" style="--c:${COL[p.c]}">${esc(p.n)}</span>`).join(''):'<p class="say">Nobody yet. Get your phones out, ya slowpokes.</p>';
+const lb=()=>{const r=rank().slice(0,8),m=Math.max(1,r[0]?.s);return`<div class="lb">${r.map(p=>`<div style="--c:${COL[p.c]}"><b>${esc(p.n)}</b><i style="width:${Math.max(3,p.s/m*100)}%"></i><u>${p.s}</u></div>`).join('')}</div>`};
+const opts=()=>`<div class="opts ${q().t=='t'?'':'many'}">${S.opts.map((o,i)=>`<div class="opt ${S.scr=='show'&&!o.ok?'no':''}" style="--c:${COL[q().t=='t'?i:i%8]}">${q().t=='t'?IC[i]:''}<span>${esc(o.x)}${S.scr=='show'&&o.who?`<br><small>by ${esc(o.who)}</small>`:''}</span>${S.scr=='show'?`<i>${o.n}</i>`:''}</div>`).join('')}</div>`;
+const head=()=>`<div class="top"><span class="pill">${S.qi+1} of ${S.qs.length}${fin()?', double points':''}</span><span class="pill">Join: ${S.code}</span></div>`;
+const V={
+lob:()=>`<div class="mid"><h1>Jingle brains</h1><div class="lob"><div id="qr"></div><div><p class="say">Scan this with your phone camera. Or go to ${esc(url().split('#')[0].replace(/^https?:\/\//,''))} and type:</p><div class="f ol code">${S.code}</div></div></div><div class="chips" id="chips">${chips()}</div>
+<div class="row">${btn('begin','Start','go')}${btn('len:'+(S.len==8?12:S.len==12?15:8),S.len+' questions','sm')}${btn('nice',S.nice?'Swearing: off':'Swearing: a little','sm')}${btn('mute',S.mute?'Sound: off':'Sound: on','sm')}${btn('edit','Add your own questions','sm')}${btn('full','Full screen','sm')}${old?btn('newroom','New room','sm'):''}</div><p id="net"></p></div>`,
+edit:()=>`<div class="mid narrow"><h2>Your own questions</h2><div class="box"><div class="ed"><input placeholder="Question, like: What did Dad break this year?" maxlength="140" aria-label="Question"><input placeholder="Right answer" maxlength="50" aria-label="Right answer"><input placeholder="Wrong answer" maxlength="50" aria-label="Wrong answer 1"><input placeholder="Another wrong one" maxlength="50" aria-label="Wrong answer 2"><input placeholder="One more wrong one" maxlength="50" aria-label="Wrong answer 3"></div><p id="er" role="alert"></p><div class="row" style="margin-top:.7em">${btn('add','Add it','go')}${btn('done','Back to the room')}</div></div>${load('jb-own',[]).map((o,i)=>`<div class="row"><span>${esc(o[0])}</span>${btn('del:'+i,'Remove','sm')}</div>`).join('')}</div>`,
+read:()=>head()+`<div class="mid narrow"><p class="say">${{t:'Fastest right answer wins the most.',m:'Vote on your phone. Match the crowd to score.',w:'Type something funny on your phone.'}[q().t]}</p><h2>${esc(q().q)}</h2></div>`,
+ask:()=>head()+`<div class="row askq"><span class="pill f clk" id="clk"></span><h2>${esc(q().q)}</h2></div><p class="say" id="got"></p>`+(S.scr=='write'?'':opts()),
+show:()=>head()+`<h2 style="margin-top:auto">${esc(q().q)}</h2><div class="box say narrow">${esc(S.say)}</div>`+opts()+`<div class="row">${btn('step','Next','go')}${btn('hold',S.hold?'Keep going':'Pause','sm')}</div>`,
+board:()=>head()+`<div class="mid"><h2>${pick(['Who smells smart?','The brainy bunch','Here’s the damage'])}</h2>${lb()}<div class="row">${btn('step','Next question','go')}${btn('hold',S.hold?'Keep going':'Pause','sm')}</div></div>`,
+end:()=>`<div class="mid"><h2>${esc(rank()[0]?.n||'Nobody')} wins!</h2><div class="box say narrow">${esc(S.say)}</div>${lb()}<div class="row">${btn('again','Play again','go')}</div></div>`};V.write=V.vote=V.ask;
+const view=()=>{ui.innerHTML=V[S.scr]();if(S.scr=='lob'){const c=qrcode(0,'M');c.addData(url());c.make();$('qr').innerHTML=c.createSvgTag({cellSize:4,margin:2,scalable:true});joined=S.pl.length}tick();if(!['edit'].includes(S.scr))ui.querySelector('.go')?.focus({preventScroll:true})};let joined=0;
+const tick=()=>{const n=$('net');if(n)n.textContent=live()?'':'Connecting…';const c=$('clk');if(c){const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));if(c.textContent!=s){c.textContent=s;if(s&&s<6)note(880,0,.08,'square',.05)}const k=here(),g=k.filter(p=>S.ans[p.id]!=null).length;$('got').textContent=`${g} of ${k.length} ${S.scr=='write'?'written':'answered'}`;if(k.length&&g==k.length)return step1()}if(S.end&&!S.hold&&Date.now()>S.end)step1()};
+const hear=m=>{if(typeof m.id!='string'||m.id.length>20)return;let p=S.pl.find(p=>p.id==m.id);if(!p){if(!m.n||S.pl.length>=16)return;let n=String(m.n).trim().slice(0,12)||'Mystery';while(S.pl.some(p=>p.n==n))n=n.slice(0,10)+' '+(2+Math.random()*7|0);p={id:m.id,n,c:S.pl.length%8,s:0,g:0,k:0};S.pl.push(p);seen[m.id]=Date.now();fart(90+Math.random()*90,.3);save();if(S.scr=='lob')$('chips').innerHTML=chips();pub()}
+seen[p.id]=Date.now();if(m.k!=key())return;if(m.cmd&&p.id==boss()){if(S.scr=='lob')A.begin();else if(S.scr=='end')A.again();else if(S.scr=='show'||S.scr=='board')step1();return}
+if(m.a!=null&&S.ans[p.id]==null){if(S.scr=='write'){const x=String(m.a).trim().slice(0,60);if(!x)return;S.ans[p.id]=x}else if(S.scr=='ask'||S.scr=='vote'){const i=+m.a;if(!S.opts[i]||S.opts[i].by===p.id)return;S.ans[p.id]=i;S.at[p.id]=Math.max(0,Math.min(1,(S.end-Date.now())/1000/T0[S.scr]))}else return;note(500+Math.random()*500,0,.1);pub();tick()}};
+link(tp(S.code,'ph'),hear);S.pl.forEach(p=>seen[p.id]=Date.now());view();song();setInterval(tick,200);setInterval(pub,1500);
+addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&document.activeElement==document.body)ui.querySelector('.go')?.click()});
+size();addEventListener('resize',size);requestAnimationFrame(t=>{prev=t/1000;frame(t)})};
+// ---------- phone ----------
+const PHONE=code=>{document.body.classList.add('ph');code=code.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);const mem=load('jb-me',{}),id=mem.id||Math.random().toString(36).slice(2,12);let name=mem.code==code?mem.n:'',st=null,at=0,mine=null,mk='',drawn='',line='';S={scr:'phone',mute:1};
+const out=x=>name&&send(tp(code,'ph'),{id,n:name,...x});
+const me=()=>st?.p.find(p=>p.i==id), rk=()=>st.p.findIndex(p=>p.i==id)+1;
+A={join(){const n=$('nm').value.trim().slice(0,12);if(!n)return $('nm').focus();name=n;keep('jb-me',{id,n,code});st=null;drawn='';paintP();out()},ans(i){if(mk==st.k&&mine!=null)return;mine=i;mk=st.k;line=pick(LOCK);navigator.vibrate?.(40);out({k:mk,a:mine});paintP()},write(){const v=$('tx').value.trim();if(v)A.ans(v)},next(){out({k:st.k,cmd:1})}};
+const bossB=t=>st.b==id?btn('next',t,'go'):'';
+const paintP=()=>{const k=!name?'name':!st||!me()?'wait':st.k+(mk==st.k&&mine!=null?'L':'')+st.b+(st.scr=='lob'?st.p.length:'');if(k==drawn)return;drawn=k;const m=me();if(k=='name'||k=='wait'){ui.innerHTML=k=='name'?`<div class="mid"><h1>Jingle brains</h1><label class="say" for="nm">What do they call you?</label><input id="nm" maxlength="12" autocomplete="off" placeholder="Captain Fartpants">${btn('join','I’m in','go')}</div>`:`<div class="mid"><h2>Finding room ${esc(code)}…</h2><p>If this takes more than 15 seconds, check the code on the TV.</p>${btn('back','Wrong code?')}</div>`;A.back=()=>{location.hash='';location.reload()};return}
+const top=`<div class="top"><span class="pill">${esc(m.n)}</span><span class="pill">${m.s} points</span></div>`,locked=mk==st.k&&mine!=null;let h='';
+if(st.scr=='lob')h=`<div class="mid"><h2>You’re in, ${esc(m.n)}!</h2><p class="say">Look at the TV. Try not to fart.</p>${st.b==id?`<p>You’re the boss. Start when everybody’s in (${st.p.length} so far).</p>`:''}${bossB('Start the game')}</div>`;
+else if(locked)h=`<div class="mid"><h2>${esc(line)}</h2></div>`;
+else if(st.scr=='read')h=`<div class="mid"><h2>${esc(st.q)}</h2></div>`;
+else if(st.scr=='write')h=`<div class="mid"><h2>${esc(st.q)}</h2><textarea id="tx" rows="2" maxlength="60" placeholder="Be funny. No pressure." aria-label="Your answer"></textarea>${btn('write','Send it','go')}</div>`;
+else if((st.scr=='ask'||st.scr=='vote')&&st.o)h=`<p class="say">${esc(st.t=='w'?'Pick the funniest: '+st.q:st.q)}</p><div class="opts ${st.t=='t'?'':'many'}">${st.o.map((o,i)=>o.by===id?'':`<button class="opt" data-a="ans:${i}" style="--c:${COL[i%8]}">${st.t=='t'?IC[i]:''}<span>${esc(o.x)}</span></button>`).join('')}</div>`;
+else if(st.scr=='show'){navigator.vibrate?.(m.g?[60,40,60]:200);h=`<div class="mid"><h2>${m.g?(st.t=='w'?'They laughed!':st.t=='m'?'You read the room.':pick(YES)):m.w==2?pick(SLOW):st.t=='w'?'Not one vote. Ouch.':st.t=='m'?'Nope. Wrong victim.':pick(NO)}</h2>${m.g?`<p class="f ol big">+${m.g}</p>`:''}${m.k>2?`<p class="say">${m.k} in a row. Your butt is on fire.</p>`:''}${bossB('Next')}</div>`}
+else h=`<div class="mid"><h2>${st.scr=='end'?(rk()==1?'You won! Go brag.':rk()==st.p.length?'Dead last. Dishes are that way.':`You came in number ${rk()}.`):`You’re number ${rk()} of ${st.p.length}`}</h2>${bossB(st.scr=='end'?'Play again':'Next question')}</div>`;
+ui.innerHTML=top+h;scrollTo(0,0)};
+link(tp(code,'tv'),d=>{if(!Array.isArray(d.p)||(st&&d.hs==st.hs&&d.v<=st.v))return;st=d;at=Date.now();paintP()});
+document.title='Jingle brains '+code;paintP();$('nm')?.focus();setInterval(()=>{const wait=st&&mk==st.k&&mine!=null&&!st.a.includes(id);out(wait?{k:mk,a:mine}:{});if(st&&Date.now()-at>12000){st=null;paintP()}},1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden){out();hubs.forEach(h=>!h.connected&&h.reconnect?.())}});
+size();addEventListener('resize',size);paint()};
+// ---------- front door ----------
+const j=location.hash.slice(1);if(/^[a-z]{4}$/i.test(j))PHONE(j);else{
+size();addEventListener('resize',size);requestAnimationFrame(t=>{prev=t/1000;frame(t)});
+const small=Math.min(innerWidth,innerHeight)<560;ui.innerHTML=`<div class="mid"><h1>Jingle brains</h1><p class="say narrow">The TV asks. Your phones answer. Santa judges everybody.</p>${small?'':btn('tv','This is the TV','go')}<div class="row"><input id="cd" style="width:8em;text-transform:uppercase" maxlength="4" placeholder="Code" autocomplete="off" autocapitalize="characters" aria-label="Room code">${btn('phone',small?'Join':'Join on this phone',small?'go':'')}</div>${small?btn('tv','This is the TV','sm'):''}</div>`;$('cd').addEventListener('keydown',e=>e.key=='Enter'&&A.phone());
+let on=0;A={tv(){if(on)return;on=1;au();fart(70,.8);TV()},phone(){const c=$('cd').value.trim();if(/^[a-z]{4}$/i.test(c)){location.hash=c.toUpperCase();location.reload()}else $('cd').focus()}}}
+addEventListener('hashchange',()=>location.reload());
+}</script></body></html>
