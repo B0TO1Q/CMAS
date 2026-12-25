@@ -12,6 +12,7 @@ Play it at https://b0to1q.github.io/CMAS/quiz/ (needs GitHub Pages: Settings, Pa
 1. Open the link on the laptop or TV and press **This is the TV**.
 2. Everybody else opens the same link and types the code, or scans the QR code.
 3. The first person in is the boss and starts the game from their phone.
+4. With three or more players, somebody ate Santa's cookies. Check your phone, and keep it hidden.
 
 Phones and the TV talk through free public MQTT relays (EMQX, HiveMQ, Mosquitto, shiftr.io, Eclipse). Nothing is stored there, but it isn't private, so use nicknames. Libraries in the folder: MQTT.js and qrcode-generator, both MIT.
 
